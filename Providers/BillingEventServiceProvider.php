@@ -1,9 +1,9 @@
 <?php
 
-namespace MicroweberPackages\Billing\Providers;
+namespace Modules\SaasBilling\Providers;
 
 
-use MicroweberPackages\Billing\Listeners\StripeEventListener;
+use Modules\SaasBilling\Listeners\StripeEventListener;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Laravel\Cashier\Events\WebhookReceived;
 

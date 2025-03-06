@@ -4,8 +4,8 @@ namespace billing\src\Console\Commands;
 
 use App\Models\User;
 use Illuminate\Console\Command;
-use MicroweberPackages\Billing\Models\Stripe\Subscription;
-use MicroweberPackages\Billing\Models\SubscriptionManual;
+use Modules\SaasBilling\Models\Stripe\Subscription;
+use Modules\SaasBilling\Models\SubscriptionManual;
 
 class AutoActivateFreeTrial  extends Command
 {

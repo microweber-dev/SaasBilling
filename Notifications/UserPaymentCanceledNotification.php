@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Billing\Notifications;
+namespace Modules\SaasBilling\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

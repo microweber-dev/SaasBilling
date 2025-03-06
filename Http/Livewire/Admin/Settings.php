@@ -1,9 +1,9 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Livewire\Admin;
+namespace Modules\SaasBilling\Http\Livewire\Admin;
 
 use Livewire\Component;
-use MicroweberPackages\Billing\Models\Stripe\Subscription;
+use Modules\SaasBilling\Models\Stripe\Subscription;
 
 class Settings extends Component
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace MicroweberPackages\Billing\Models\Stripe;
+namespace Modules\SaasBilling\Models\Stripe;
 
 use Laravel\Cashier\Billable;
 use Laravel\Cashier\Cashier;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use MicroweberPackages\Customer\Models\Customer;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Notifications\Notification;

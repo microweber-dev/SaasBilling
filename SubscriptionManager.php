@@ -2,8 +2,8 @@
 
 namespace MicroweberPackages\Billing;
 
-use MicroweberPackages\Billing\Models\Stripe\SubscriptionCustomer;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\Stripe\SubscriptionCustomer;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use MicroweberPackages\Cart\Models\Cart;
 use MicroweberPackages\Checkout\Events\BeginCheckoutEvent;
 use MicroweberPackages\Order\Models\Order;

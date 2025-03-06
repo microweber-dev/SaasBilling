@@ -1,13 +1,13 @@
 <?php
 
-namespace MicroweberPackages\Billing\Providers;
+namespace Modules\SaasBilling\Providers;
 
 use Illuminate\Support\Facades\Config;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\CashierServiceProvider;
-use MicroweberPackages\Billing\Models\Stripe\Subscription;
-use MicroweberPackages\Billing\Models\Stripe\SubscriptionCustomer;
-use MicroweberPackages\Billing\Models\Stripe\SubscriptionItem;
+use Modules\SaasBilling\Models\Stripe\Subscription;
+use Modules\SaasBilling\Models\Stripe\SubscriptionCustomer;
+use Modules\SaasBilling\Models\Stripe\SubscriptionItem;
 
 class BillingCashierServiceProvider extends CashierServiceProvider
 {

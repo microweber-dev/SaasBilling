@@ -1,10 +1,10 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Livewire\Admin;
+namespace Modules\SaasBilling\Http\Livewire\Admin;
 
 use LivewireUI\Modal\ModalComponent;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
-use MicroweberPackages\Billing\Models\SubscriptionPlanGroup;
+use Modules\SaasBilling\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\SubscriptionPlanGroup;
 
 class SubscriptionPlanEditModal extends ModalComponent
 {

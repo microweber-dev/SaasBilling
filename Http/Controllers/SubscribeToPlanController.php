@@ -1,8 +1,8 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Controllers;
+namespace Modules\SaasBilling\Http\Controllers;
 
-use MicroweberPackages\Billing\SubscriptionManager;
+use Modules\SaasBilling\SubscriptionManager;
 
 class SubscribeToPlanController
 {

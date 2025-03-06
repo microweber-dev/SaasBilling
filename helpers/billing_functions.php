@@ -1,6 +1,6 @@
 <?php
 
-use MicroweberPackages\Billing\Models\SubscriptionPlanGroup;
+use Modules\SaasBilling\Models\SubscriptionPlanGroup;
 
 
 
@@ -39,7 +39,7 @@ function checkUserIsSubscribedToPlanBySKU($userId, $sku)
 {
     $user = \MicroweberPackages\User\Models\User::where('id', $userId)->first();
     if ($user) {
-        $subscriptionCustomer = \MicroweberPackages\Billing\Models\Stripe\SubscriptionCustomer::firstOrCreate([
+        $subscriptionCustomer = \Modules\SaasBilling\Models\Stripe\SubscriptionCustomer::firstOrCreate([
             'user_id' => $user->id,
         ]);
         $sub = $subscriptionCustomer->subscribed($sku);
@@ -55,19 +55,19 @@ function getUserActiveSubscriptionPlanBySKU($userId, $sku)
 
     if ($user) {
 
-        $findSubscriptionManual = \MicroweberPackages\Billing\Models\SubscriptionManual::where('user_id', $user->id)->first();
+        $findSubscriptionManual = \Modules\SaasBilling\Models\SubscriptionManual::where('user_id', $user->id)->first();
         if ($findSubscriptionManual) {
-            $plan = \MicroweberPackages\Billing\Models\SubscriptionPlan::where('id', $findSubscriptionManual->subscription_plan_id)->first();
+            $plan = \Modules\SaasBilling\Models\SubscriptionPlan::where('id', $findSubscriptionManual->subscription_plan_id)->first();
             if ($plan) {
                 return $plan->toArray();
             }
         }
 
-        $subscriptionCustomer = \MicroweberPackages\Billing\Models\Stripe\SubscriptionCustomer::firstOrNew([
+        $subscriptionCustomer = \Modules\SaasBilling\Models\Stripe\SubscriptionCustomer::firstOrNew([
             'user_id' => $user->id,
         ]);
 
-        $group = \MicroweberPackages\Billing\Models\SubscriptionPlanGroup::where('sku', $sku)->first();
+        $group = \Modules\SaasBilling\Models\SubscriptionPlanGroup::where('sku', $sku)->first();
 
         if ($group) {
             $plans = $group->plans()->get();
@@ -89,11 +89,11 @@ function getUserSubscriptionPlanBySKU($sku)
 {
     $user = auth()->user();
     if ($user) {
-        $subscriptionCustomer = \MicroweberPackages\Billing\Models\Stripe\SubscriptionCustomer::firstOrNew([
+        $subscriptionCustomer = \Modules\SaasBilling\Models\Stripe\SubscriptionCustomer::firstOrNew([
             'user_id' => $user->id,
         ]);
         if ($subscriptionCustomer) {
-            $plan = \MicroweberPackages\Billing\Models\SubscriptionPlan::where('sku', $sku)->first();
+            $plan = \Modules\SaasBilling\Models\SubscriptionPlan::where('sku', $sku)->first();
             $subscriptionCustomer->load('subscriptions');
 
             $subs = $subscriptionCustomer->subscriptions;
@@ -123,7 +123,7 @@ function getUserSubscriptionPlanBySKU($sku)
 
 function getSubscriptionPlanBySKU($sku)
 {
-    $plan = \MicroweberPackages\Billing\Models\SubscriptionPlan::where('sku', $sku)->first();
+    $plan = \Modules\SaasBilling\Models\SubscriptionPlan::where('sku', $sku)->first();
     if (!empty($plan)) {
         return $plan->toArray();
     }
@@ -137,7 +137,7 @@ function getSubscriptionPlans($filter = [])
         return [];
     }
 
-    $query = \MicroweberPackages\Billing\Models\SubscriptionPlan::query();
+    $query = \Modules\SaasBilling\Models\SubscriptionPlan::query();
     $query->where('group_id', $planGroup->id);
     $query->orderBy('sort_order', 'asc');
     $plans = $query->get();
@@ -151,7 +151,7 @@ function getSubscriptionCustomer()
 {
     $user = auth()->user();
     if ($user) {
-        $subscriptionCustomer = \MicroweberPackages\Billing\Models\Stripe\SubscriptionCustomer::firstOrNew([
+        $subscriptionCustomer = \Modules\SaasBilling\Models\Stripe\SubscriptionCustomer::firstOrNew([
             'user_id' => $user->id,
         ]);
 
@@ -164,7 +164,7 @@ function getSubscriptionCustomer()
 
 function generatePublicCheckoutUrlBySKU($sku)
 {
-    $plan = \MicroweberPackages\Billing\Models\SubscriptionPlan::where('sku', $sku)->first();
+    $plan = \Modules\SaasBilling\Models\SubscriptionPlan::where('sku', $sku)->first();
     if (!$plan) {
         return '';
     }

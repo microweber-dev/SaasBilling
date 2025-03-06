@@ -1,9 +1,9 @@
 <?php
-namespace MicroweberPackages\Billing\Http\Controllers\Admin;
+namespace Modules\SaasBilling\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use MicroweberPackages\Billing\Models\Stripe\Subscription;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\Stripe\Subscription;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 
 class AdminController extends \MicroweberPackages\Admin\Http\Controllers\AdminController {
 

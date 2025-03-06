@@ -1,11 +1,11 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Livewire\Admin;
+namespace Modules\SaasBilling\Http\Livewire\Admin;
 
 use Carbon\Carbon;
 use LivewireUI\Modal\ModalComponent;
-use MicroweberPackages\Billing\Models\SubscriptionManual;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\SubscriptionManual;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use MicroweberPackages\Modules\Panel\UserDemo;
 use MicroweberPackages\User\Models\User;
 

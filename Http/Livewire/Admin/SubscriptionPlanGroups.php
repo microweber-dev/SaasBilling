@@ -1,9 +1,9 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Livewire\Admin;
+namespace Modules\SaasBilling\Http\Livewire\Admin;
 
 use Livewire\Component;
-use MicroweberPackages\Billing\Models\SubscriptionPlanGroup;
+use Modules\SaasBilling\Models\SubscriptionPlanGroup;
 
 class SubscriptionPlanGroups extends Component
 {

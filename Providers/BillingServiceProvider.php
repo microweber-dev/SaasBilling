@@ -1,19 +1,19 @@
 <?php
 
-namespace MicroweberPackages\Billing\Providers;
+namespace Modules\SaasBilling\Providers;
 
 use billing\src\Console\Commands\AutoActivateFreeTrial;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
-use MicroweberPackages\Billing\Http\Livewire\Admin\Settings;
-use MicroweberPackages\Billing\Http\Livewire\Admin\SubscriptionPlanEditModal;
-use MicroweberPackages\Billing\Http\Livewire\Admin\SubscriptionPlanGroupEditModal;
-use MicroweberPackages\Billing\Http\Livewire\Admin\SubscriptionPlanGroups;
-use MicroweberPackages\Billing\Http\Livewire\Admin\SubscriptionPlans;
-use MicroweberPackages\Billing\Http\Livewire\Admin\Subscriptions;
-use MicroweberPackages\Billing\Http\Livewire\Admin\Users;
-use MicroweberPackages\Billing\Http\Livewire\Admin\UserSubscriptionEditModal;
+use Modules\SaasBilling\Http\Livewire\Admin\Settings;
+use Modules\SaasBilling\Http\Livewire\Admin\SubscriptionPlanEditModal;
+use Modules\SaasBilling\Http\Livewire\Admin\SubscriptionPlanGroupEditModal;
+use Modules\SaasBilling\Http\Livewire\Admin\SubscriptionPlanGroups;
+use Modules\SaasBilling\Http\Livewire\Admin\SubscriptionPlans;
+use Modules\SaasBilling\Http\Livewire\Admin\Subscriptions;
+use Modules\SaasBilling\Http\Livewire\Admin\Users;
+use Modules\SaasBilling\Http\Livewire\Admin\UserSubscriptionEditModal;
 
 
 class BillingServiceProvider extends ServiceProvider

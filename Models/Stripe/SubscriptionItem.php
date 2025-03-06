@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Billing\Models\Stripe;
+namespace Modules\SaasBilling\Models\Stripe;
 
 class SubscriptionItem extends \Laravel\Cashier\SubscriptionItem
 {

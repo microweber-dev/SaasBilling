@@ -1,9 +1,9 @@
 <?php
 
-namespace MicroweberPackages\Billing\Models\Stripe;
+namespace Modules\SaasBilling\Models\Stripe;
 
 use Illuminate\Support\Collection;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 
 class Subscription extends \Laravel\Cashier\Subscription
 {

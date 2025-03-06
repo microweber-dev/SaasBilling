@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Controllers;
+namespace Modules\SaasBilling\Http\Controllers;
 
 
 

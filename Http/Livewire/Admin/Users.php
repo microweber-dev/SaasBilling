@@ -1,10 +1,10 @@
 <?php
 
-namespace MicroweberPackages\Billing\Http\Livewire\Admin;
+namespace Modules\SaasBilling\Http\Livewire\Admin;
 
 use Livewire\Component;
 use Livewire\WithPagination;
-use MicroweberPackages\Billing\Models\Stripe\Subscription;
+use Modules\SaasBilling\Models\Stripe\Subscription;
 use MicroweberPackages\User\Models\User;
 
 

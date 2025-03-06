@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Billing\Models;
+namespace Modules\SaasBilling\Models;
 
 use Illuminate\Database\Eloquent\Model;
 

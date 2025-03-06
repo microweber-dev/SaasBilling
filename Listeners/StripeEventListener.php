@@ -1,12 +1,12 @@
 <?php
-namespace MicroweberPackages\Billing\Listeners;
+namespace Modules\SaasBilling\Listeners;
 
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Events\WebhookReceived;
 
 use Illuminate\Support\Facades\Notification;
-use MicroweberPackages\Billing\Notifications\UserPaymentFailedNotification;
-use MicroweberPackages\Billing\Notifications\UserPaymentCanceledNotification;
+use Modules\SaasBilling\Notifications\UserPaymentFailedNotification;
+use Modules\SaasBilling\Notifications\UserPaymentCanceledNotification;
 use MicroweberPackages\Notification\Models\NotificationMailLog;
 use MicroweberPackages\User\Models\User;
 
