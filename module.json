@@ -1,0 +1,11 @@
+{
+    "name": "SaasBilling",
+    "alias": "saasbilling",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SaasBilling\\Providers\\SaasBillingServiceProvider"
+    ],
+    "files": []
+}

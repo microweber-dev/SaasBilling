@@ -1,0 +1,30 @@
+{
+    "name": "modules/saasbilling",
+    "description": "",
+    "authors": [
+        {
+            "name": "Microweber Team",
+            "email": "info@microweber.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\SaasBilling\\": "",
+            "Modules\\SaasBilling\\Database\\Factories\\": "database/factories/",
+            "Modules\\SaasBilling\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\SaasBilling\\Tests\\": "Tests/"
+        }
+    }
+}
