@@ -163,7 +163,6 @@ class PlansRelationManager extends RelationManager
                     Tables\Actions\DeleteBulkAction::make()
                         ->label('Изтрий избраните'),
                 ]),
-            ])
-            ->defaultSort('sort_order', 'asc');
+            ]);
     }
 }
