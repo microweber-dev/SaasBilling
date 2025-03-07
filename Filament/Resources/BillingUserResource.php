@@ -3,8 +3,8 @@
 namespace Modules\SaasBilling\Filament\Resources;
 
 use App\Models\User;
-use Modules\SaasBilling\Filament\Resources\UserResource\Pages;
-use Modules\SaasBilling\Filament\Resources\UserResource\RelationManagers;
+use Modules\SaasBilling\Filament\Resources\BillingUserResource\Pages;
+use Modules\SaasBilling\Filament\Resources\BillingUserResource\RelationManagers;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -12,10 +12,11 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Modules\SaasBilling\Models\BillingUser;
 
 class BillingUserResource extends Resource
 {
-    protected static ?string $model = User::class;
+    protected static ?string $model = BillingUser::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
