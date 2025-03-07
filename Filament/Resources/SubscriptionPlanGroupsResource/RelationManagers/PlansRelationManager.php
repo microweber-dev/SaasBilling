@@ -94,7 +94,7 @@ class PlansRelationManager extends RelationManager
                             ->label('Алтернативен годишен план')
                             ->numeric(),
 
-                        Forms\Components\TextInput::make('sort_order')
+                        Forms\Components\TextInput::make('position')
                             ->label('Подредба')
                             ->numeric(),
                     ])->columns(2),
@@ -135,7 +135,7 @@ class PlansRelationManager extends RelationManager
                     ->numeric()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('sort_order')
+                Tables\Columns\TextColumn::make('position')
                     ->label('Подредба')
                     ->numeric()
                     ->sortable(),
