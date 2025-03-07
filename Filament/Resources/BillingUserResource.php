@@ -46,17 +46,8 @@ class BillingUserResource extends Resource
 
                 Tables\Columns\TextColumn::make('subscription')
                     ->label('Subscription')
-                    ->formatStateUsing(function ($record) {
-                        $activeSubscription = getUserActiveSubscriptionPlanBySKU($record->id, 'hosting');
-                        if ($activeSubscription) {
-                            return $activeSubscription['name'];
-                        }
-                        return 'No active subscription';
-                    })
-                    ->color(function ($record) {
-                        $activeSubscription = getUserActiveSubscriptionPlanBySKU($record->id, 'hosting');
-                        return $activeSubscription ? 'success' : 'danger';
-                    })
+                    ->formatStateUsing(fn (BillingUser $record) => $record->getSubscriptionName())
+                    ->color(fn (BillingUser $record) => $record->hasActiveSubscription() ? 'success' : 'danger')
                     ->sortable()
                     ->searchable(),
             ])
@@ -84,8 +75,8 @@ class BillingUserResource extends Resource
     {
         return [
             'index' => Pages\ListUsers::route('/'),
-            'create' => Pages\CreateUser::route('/create'),
-            'edit' => Pages\EditUser::route('/{record}/edit'),
+            // 'create' => Pages\CreateUser::route('/create'),
+            // 'edit' => Pages\EditUser::route('/{record}/edit'),
         ];
     }
 }
