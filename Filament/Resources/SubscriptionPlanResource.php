@@ -116,7 +116,7 @@ class SubscriptionPlanResource extends Resource
                             ->columnSpanFull()
                             ->helperText('The payment provider this plan is integrated with'),
                         Forms\Components\TextInput::make('remote_provider_price_id')
-                            ->columnSpanFull() 
+                            ->columnSpanFull()
                             ->helperText('The price ID from your payment provider')
                             ->visible(fn (Forms\Get $get) => $get('remote_provider') !== null),
                     ])->columns(1),
@@ -149,17 +149,6 @@ class SubscriptionPlanResource extends Resource
                     ->description(fn (SubscriptionPlan $record): string =>
                         $record->discount_price ? "Regular: $" . number_format($record->display_price, 2) : ''
                     ),
-                Tables\Columns\TextColumn::make('discount_price')
-                    ->money('usd')
-                    ->sortable()
-                    ->color('success'),
-                Tables\Columns\TextColumn::make('save_price')
-                    ->money('usd')
-                    ->sortable()
-                    ->color('success'),
-                Tables\Columns\TextColumn::make('save_price_badge')
-                    ->badge()
-                    ->color('success'),
                 Tables\Columns\TextColumn::make('billing_interval')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
