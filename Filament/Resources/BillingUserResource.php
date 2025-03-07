@@ -39,8 +39,7 @@ class BillingUserResource extends Resource
                     ->required(),
 
                 Forms\Components\Toggle::make('auto_activate_free_trial_after_date')
-                    ->label('Automatically activate free trial after date')
-                    ->default(false),
+                    ->label('Automatically activate free trial after date'),
 
                 Forms\Components\DatePicker::make('activate_free_trial_after_date')
                     ->label('Activate free trial after date')
