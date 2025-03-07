@@ -13,7 +13,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class UserResource extends Resource
+class BillingUserResource extends Resource
 {
     protected static ?string $model = User::class;
 
@@ -33,7 +33,31 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('id')
+                    ->label('User ID')
+                    ->sortable()
+                    ->searchable(),
+
+                Tables\Columns\TextColumn::make('email')
+                    ->label('Email')
+                    ->sortable()
+                    ->searchable(),
+
+                Tables\Columns\TextColumn::make('subscription')
+                    ->label('Subscription')
+                    ->formatStateUsing(function ($record) {
+                        $activeSubscription = getUserActiveSubscriptionPlanBySKU($record->id, 'hosting');
+                        if ($activeSubscription) {
+                            return $activeSubscription['name'];
+                        }
+                        return 'No active subscription';
+                    })
+                    ->color(function ($record) {
+                        $activeSubscription = getUserActiveSubscriptionPlanBySKU($record->id, 'hosting');
+                        return $activeSubscription ? 'success' : 'danger';
+                    })
+                    ->sortable()
+                    ->searchable(),
             ])
             ->filters([
                 //
