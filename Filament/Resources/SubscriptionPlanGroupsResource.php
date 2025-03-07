@@ -12,6 +12,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Modules\SaasBilling\Models\SubscriptionPlanGroup;
+use Illuminate\Support\Str;
 
 class SubscriptionPlanGroupsResource extends Resource
 {
@@ -21,11 +22,41 @@ class SubscriptionPlanGroupsResource extends Resource
 
     protected static ?string $navigationGroup = 'SaaS';
 
+    protected static ?string $navigationLabel = 'Групи планове';
+
+    protected static ?string $modelLabel = 'Група планове';
+
+    protected static ?string $pluralModelLabel = 'Групи планове';
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                //
+                Forms\Components\Section::make('Основна информация')
+                    ->schema([
+                        Forms\Components\TextInput::make('name')
+                            ->label('Име')
+                            ->maxLength(255),
+                        
+                        Forms\Components\TextInput::make('sku')
+                            ->label('SKU')
+                            ->maxLength(255),
+                        
+                        Forms\Components\TextInput::make('type')
+                            ->label('Тип')
+                            ->maxLength(255),
+                        
+                        Forms\Components\TextInput::make('icon')
+                            ->label('Икона')
+                            ->maxLength(255),
+                    ])->columns(2),
+
+                Forms\Components\Section::make('Настройки')
+                    ->schema([
+                        Forms\Components\TextInput::make('position')
+                            ->label('Позиция')
+                            ->numeric(),
+                    ])->columns(2),
             ]);
     }
 
@@ -33,25 +64,54 @@ class SubscriptionPlanGroupsResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('name')
+                    ->label('Име')
+                    ->searchable()
+                    ->sortable(),
+                
+                Tables\Columns\TextColumn::make('sku')
+                    ->label('SKU')
+                    ->searchable()
+                    ->sortable(),
+                
+                Tables\Columns\TextColumn::make('type')
+                    ->label('Тип')
+                    ->searchable()
+                    ->sortable(),
+                
+                Tables\Columns\TextColumn::make('position')
+                    ->label('Позиция')
+                    ->numeric()
+                    ->sortable(),
             ])
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('type')
+                    ->label('Тип')
+                    ->options([
+                        'monthly' => 'Месечен',
+                        'yearly' => 'Годишен',
+                    ]),
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->label('Редактирай'),
+                Tables\Actions\DeleteAction::make()
+                    ->label('Изтрий'),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\DeleteBulkAction::make()
+                        ->label('Изтрий избраните'),
                 ]),
-            ]);
+            ])
+            ->defaultSort('position', 'asc');
     }
 
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\PlansRelationManager::make(),
+            RelationManagers\FeaturesRelationManager::make(),
         ];
     }
 
