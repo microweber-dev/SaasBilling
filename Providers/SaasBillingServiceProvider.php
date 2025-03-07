@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use MicroweberPackages\LaravelModules\Providers\BaseModuleServiceProvider;
 use MicroweberPackages\Filament\Facades\FilamentRegistry;
 use MicroweberPackages\Microweber\Facades\Microweber;
+use Modules\SaasBilling\Filament\Resources\SubscriptionPlanGroupsResource;
 
 
 class SaasBillingServiceProvider extends BaseModuleServiceProvider
@@ -36,12 +37,9 @@ class SaasBillingServiceProvider extends BaseModuleServiceProvider
         $this->loadMigrationsFrom(module_path($this->moduleName, 'database/migrations'));
        // $this->loadRoutesFrom(module_path($this->moduleName, 'routes/web.php'));
 
-
         // Register filament page for Microweber module settings
         // FilamentRegistry::registerPage(SaasBillingModuleSettings::class);
-
-        // Register Microweber module
-        // Microweber::module(\Modules\SaasBilling\Microweber\SaasBillingModule::class);
+         FilamentRegistry::registerResource(SubscriptionPlanGroupsResource::class);
 
     }
 
