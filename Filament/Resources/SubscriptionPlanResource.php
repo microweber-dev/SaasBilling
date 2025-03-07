@@ -153,8 +153,8 @@ class SubscriptionPlanResource extends Resource
     {
         return [
             'index' => Pages\ListSubscriptionPlans::route('/'),
-            'create' => Pages\CreateSubscriptionPlan::route('/create'),
-            'edit' => Pages\EditSubscriptionPlan::route('/{record}/edit'),
+//            'create' => Pages\CreateSubscriptionPlan::route('/create'),
+//            'edit' => Pages\EditSubscriptionPlan::route('/{record}/edit'),
         ];
     }
 }
