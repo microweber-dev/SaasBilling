@@ -22,20 +22,20 @@ class SubscriptionPlanGroupsResource extends Resource
 
     protected static ?string $navigationGroup = 'SaaS';
 
-    protected static ?string $navigationLabel = 'Групи планове';
+    protected static ?string $navigationLabel = 'Plan Groups';
 
-    protected static ?string $modelLabel = 'Група планове';
+    protected static ?string $modelLabel = 'Plan Group';
 
-    protected static ?string $pluralModelLabel = 'Групи планове';
+    protected static ?string $pluralModelLabel = 'Plan Groups';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Основна информация')
+                Forms\Components\Section::make('Basic Information')
                     ->schema([
                         Forms\Components\TextInput::make('name')
-                            ->label('Име')
+                            ->label('Name')
                             ->maxLength(255),
 
                         Forms\Components\TextInput::make('sku')
@@ -43,18 +43,18 @@ class SubscriptionPlanGroupsResource extends Resource
                             ->maxLength(255),
 
                         Forms\Components\TextInput::make('type')
-                            ->label('Тип')
+                            ->label('Type')
                             ->maxLength(255),
 
                         Forms\Components\TextInput::make('icon')
-                            ->label('Икона')
+                            ->label('Icon')
                             ->maxLength(255),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Настройки')
+                Forms\Components\Section::make('Settings')
                     ->schema([
                         Forms\Components\TextInput::make('position')
-                            ->label('Позиция')
+                            ->label('Position')
                             ->numeric(),
                     ])->columns(2),
             ]);
@@ -65,7 +65,7 @@ class SubscriptionPlanGroupsResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Име')
+                    ->label('Name')
                     ->searchable()
                     ->sortable(),
 
@@ -75,33 +75,33 @@ class SubscriptionPlanGroupsResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('type')
-                    ->label('Тип')
+                    ->label('Type')
                     ->searchable()
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('position')
-                    ->label('Позиция')
+                    ->label('Position')
                     ->numeric()
                     ->sortable(),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('type')
-                    ->label('Тип')
+                    ->label('Type')
                     ->options([
-                        'monthly' => 'Месечен',
-                        'yearly' => 'Годишен',
+                        'monthly' => 'Monthly',
+                        'yearly' => 'Yearly',
                     ]),
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
-                    ->label('Редактирай'),
+                    ->label('Edit'),
                 Tables\Actions\DeleteAction::make()
-                    ->label('Изтрий'),
+                    ->label('Delete'),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make()
-                        ->label('Изтрий избраните'),
+                        ->label('Delete Selected'),
                 ]),
             ])
             ->defaultSort('position', 'asc');
