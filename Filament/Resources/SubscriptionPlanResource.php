@@ -33,14 +33,12 @@ class SubscriptionPlanResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->required()
-                            ->maxLength(255)
                             ->columnSpan(2)
                             ->helperText('A descriptive name for your subscription plan')
                             ->placeholder('e.g., Professional Plan'),
                         Forms\Components\TextInput::make('sku')
                             ->required()
                             ->unique(ignoreRecord: true)
-                            ->maxLength(255)
                             ->columnSpan(2)
                             ->helperText('A unique identifier for this plan')
                             ->placeholder('e.g., PRO-PLAN-MONTHLY'),
@@ -50,13 +48,12 @@ class SubscriptionPlanResource extends Resource
                             ->createOptionForm([
                                 Forms\Components\TextInput::make('name')
                                     ->required()
-                                    ->maxLength(255)
                                     ->helperText('Name of the plan group (e.g., Business Plans)'),
                             ])
                             ->columnSpan(2)
                             ->helperText('Group this plan belongs to'),
                         Forms\Components\Textarea::make('description')
-                            ->maxLength(65535)
+
                             ->columnSpanFull()
                             ->helperText('Detailed description of what this plan includes')
                             ->placeholder('Describe the features and benefits of this plan...'),
@@ -88,7 +85,7 @@ class SubscriptionPlanResource extends Resource
                             ->dehydrated(false)
                             ->visible(fn (Forms\Get $get) => $get('display_price') > 0 && $get('discount_price') > 0),
                         Forms\Components\TextInput::make('save_price_badge')
-                            ->maxLength(255)
+
                             ->columnSpan(1)
                             ->helperText('Text to display for savings (e.g., "Save 20%")')
                             ->visible(fn (Forms\Get $get) => $get('display_price') > 0 && $get('discount_price') > 0),
@@ -118,11 +115,10 @@ class SubscriptionPlanResource extends Resource
                                 'paypal' => 'PayPal',
                                 'paddle' => 'Paddle',
                             ])
-                            ->maxLength(255)
                             ->columnSpan(2)
                             ->helperText('The payment provider this plan is integrated with'),
                         Forms\Components\TextInput::make('remote_provider_price_id')
-                            ->maxLength(255)
+                            
                             ->columnSpan(2)
                             ->helperText('The price ID from your payment provider')
                             ->visible(fn (Forms\Get $get) => $get('remote_provider') !== null),
