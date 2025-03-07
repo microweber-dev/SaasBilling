@@ -8,7 +8,12 @@ class BillingUser extends User
 {
 
     protected $table = 'users';
-    
+
+//    protected $fillable = [
+//        'subscription_plan_id',
+//        'auto_activate_free_trial_after_date',
+//        'activate_free_trial_after_date'
+//    ];
 
     public function getActiveSubscription(string $sku = 'hosting'): ?array
     {
@@ -24,5 +29,10 @@ class BillingUser extends User
     public function hasActiveSubscription(): bool
     {
         return (bool) $this->getActiveSubscription();
+    }
+
+    public function subscriptionManual()
+    {
+        return $this->hasOne(SubscriptionManual::class, 'user_id');
     }
 }

@@ -13,6 +13,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Modules\SaasBilling\Models\BillingUser;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 
 class BillingUserResource extends Resource
 {
@@ -26,7 +27,28 @@ class BillingUserResource extends Resource
     {
         return $form
             ->schema([
-                //
+                Forms\Components\Select::make('subscription_plan_id')
+                    ->label('Subscription Plan')
+                    ->options(function() {
+                        return [
+                            'no_plan' => 'No Plan',
+                            'free_trial' => 'Free Trial',
+                            ...SubscriptionPlan::all()->pluck('name', 'id')
+                        ];
+                    })
+                    ->required(),
+
+                Forms\Components\Toggle::make('auto_activate_free_trial_after_date')
+                    ->label('Automatically activate free trial after date')
+                    ->default(false),
+
+                Forms\Components\DatePicker::make('activate_free_trial_after_date')
+                    ->label('Activate free trial after date')
+                    ->format('Y-m-d')
+                    ->default(null)
+                    ->visible(function (callable $get) {
+                        return $get('auto_activate_free_trial_after_date');
+                    }),
             ]);
     }
 
@@ -75,8 +97,7 @@ class BillingUserResource extends Resource
     {
         return [
             'index' => Pages\ListUsers::route('/'),
-            // 'create' => Pages\CreateUser::route('/create'),
-            // 'edit' => Pages\EditUser::route('/{record}/edit'),
+            'edit' => Pages\EditUser::route('/{record}/edit'),
         ];
     }
 }
