@@ -33,13 +33,13 @@ class SubscriptionPlanResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->required()
-                            ->columnSpan(2)
+                            ->columnSpanFull()
                             ->helperText('A descriptive name for your subscription plan')
                             ->placeholder('e.g., Professional Plan'),
                         Forms\Components\TextInput::make('sku')
                             ->required()
                             ->unique(ignoreRecord: true)
-                            ->columnSpan(2)
+                            ->columnSpanFull()
                             ->helperText('A unique identifier for this plan')
                             ->placeholder('e.g., PRO-PLAN-MONTHLY'),
                         Forms\Components\Select::make('group_id')
@@ -50,14 +50,13 @@ class SubscriptionPlanResource extends Resource
                                     ->required()
                                     ->helperText('Name of the plan group (e.g., Business Plans)'),
                             ])
-                            ->columnSpan(2)
+                            ->columnSpanFull()
                             ->helperText('Group this plan belongs to'),
                         Forms\Components\Textarea::make('description')
-
                             ->columnSpanFull()
                             ->helperText('Detailed description of what this plan includes')
                             ->placeholder('Describe the features and benefits of this plan...'),
-                    ])->columns(2),
+                    ])->columns(1),
 
                 Forms\Components\Section::make('Pricing')
                     ->description('Configure the pricing details for this plan')
@@ -66,27 +65,26 @@ class SubscriptionPlanResource extends Resource
                             ->required()
                             ->numeric()
                             ->prefix('$')
-                            ->columnSpan(1)
+                            ->columnSpanFull()
                             ->helperText('The regular price shown to customers')
                             ->minValue(0),
                         Forms\Components\TextInput::make('discount_price')
                             ->numeric()
                             ->prefix('$')
-                            ->columnSpan(1)
+                            ->columnSpanFull()
                             ->helperText('Optional discounted price')
                             ->minValue(0)
                             ->visible(fn (Forms\Get $get) => $get('display_price') > 0),
                         Forms\Components\TextInput::make('save_price')
                             ->numeric()
                             ->prefix('$')
-                            ->columnSpan(1)
+                            ->columnSpanFull()
                             ->helperText('Amount customers save (calculated automatically)')
                             ->disabled()
                             ->dehydrated(false)
                             ->visible(fn (Forms\Get $get) => $get('display_price') > 0 && $get('discount_price') > 0),
                         Forms\Components\TextInput::make('save_price_badge')
-
-                            ->columnSpan(1)
+                            ->columnSpanFull()
                             ->helperText('Text to display for savings (e.g., "Save 20%")')
                             ->visible(fn (Forms\Get $get) => $get('display_price') > 0 && $get('discount_price') > 0),
                         Forms\Components\Select::make('billing_interval')
@@ -97,14 +95,14 @@ class SubscriptionPlanResource extends Resource
                                 'lifetime' => 'Lifetime',
                             ])
                             ->required()
-                            ->columnSpan(2)
+                            ->columnSpanFull()
                             ->helperText('How often customers will be billed'),
                         Forms\Components\TextInput::make('alternative_annual_plan_id')
                             ->numeric()
-                            ->columnSpan(2)
+                            ->columnSpanFull()
                             ->helperText('ID of the annual version of this plan (if applicable)')
                             ->visible(fn (Forms\Get $get) => in_array($get('billing_interval'), ['monthly', 'yearly'])),
-                    ])->columns(2),
+                    ])->columns(1),
 
                 Forms\Components\Section::make('Integration')
                     ->description('Configure external service integration details')
@@ -115,14 +113,13 @@ class SubscriptionPlanResource extends Resource
                                 'paypal' => 'PayPal',
                                 'paddle' => 'Paddle',
                             ])
-                            ->columnSpan(2)
+                            ->columnSpanFull()
                             ->helperText('The payment provider this plan is integrated with'),
                         Forms\Components\TextInput::make('remote_provider_price_id')
-                            
-                            ->columnSpan(2)
+                            ->columnSpanFull() 
                             ->helperText('The price ID from your payment provider')
                             ->visible(fn (Forms\Get $get) => $get('remote_provider') !== null),
-                    ])->columns(2),
+                    ])->columns(1),
             ]);
     }
 
