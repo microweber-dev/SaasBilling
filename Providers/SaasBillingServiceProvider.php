@@ -10,6 +10,7 @@ use MicroweberPackages\Filament\Facades\FilamentRegistry;
 use MicroweberPackages\Microweber\Facades\Microweber;
 use Modules\SaasBilling\Filament\Resources\SubscriptionPlanGroupsResource;
 use Modules\SaasBilling\Filament\Resources\SubscriptionPlanResource;
+use Modules\SaasBilling\Filament\Resources\UserResource;
 
 
 class SaasBillingServiceProvider extends BaseModuleServiceProvider
@@ -42,6 +43,7 @@ class SaasBillingServiceProvider extends BaseModuleServiceProvider
         // FilamentRegistry::registerPage(SaasBillingModuleSettings::class);
          FilamentRegistry::registerResource(SubscriptionPlanResource::class);
          FilamentRegistry::registerResource(SubscriptionPlanGroupsResource::class);
+         FilamentRegistry::registerResource(UserResource::class);
 
     }
 
