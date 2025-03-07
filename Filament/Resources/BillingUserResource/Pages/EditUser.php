@@ -2,10 +2,12 @@
 
 namespace Modules\SaasBilling\Filament\Resources\BillingUserResource\Pages;
 
+use App\Models\User;
 use Modules\SaasBilling\Filament\Resources\BillingUserResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Modules\SaasBilling\Models\SubscriptionManual;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 
 class EditUser extends EditRecord
 {
@@ -21,26 +23,57 @@ class EditUser extends EditRecord
     public function save(bool $shouldRedirect = true, bool $shouldSendSavedNotification = true): void
     {
         $data = $this->form->getState();
-
         $user = $this->record;
 
-        if ($data['subscription_plan_id'] === 'no_plan') {
-            SubscriptionManual::where('user_id', $user->id)->delete();
-        } elseif ($data['subscription_plan_id'] === 'free_trial') {
-            SubscriptionManual::where('user_id', $user->id)->delete();
-            $user->demo_expired = null;
-            $user->demo_expired_at = null;
-            $user->demo_started_at = null;
-            $user->save();
+        $activeSubscriptionId = $data['subscription_plan_id'];
+        $autoActivateFreeTrialAfterDate = $data['auto_activate_free_trial_after_date'];
+        $activateFreeTrialAfterDate = $data['activate_free_trial_after_date'];
+        $userId = $user->id;
 
-            // Assuming UserDemo::activate() is available in your namespace
-            \UserDemo::activate($user->id);
-        } else {
-            $subscriptionManual = SubscriptionManual::firstOrNew(['user_id' => $user->id]);
-            $subscriptionManual->subscription_plan_id = $data['subscription_plan_id'];
-            $subscriptionManual->auto_activate_free_trial_after_date = $data['auto_activate_free_trial_after_date'];
-            $subscriptionManual->activate_free_trial_after_date = $data['activate_free_trial_after_date'];
-            $subscriptionManual->save();
+
+        $findUser = User::where('id', $userId)->first();
+        if ($findUser) {
+            if ($activeSubscriptionId == 'no_plan') {
+                $findSubscriptionManual = SubscriptionManual::where('user_id', $userId)->first();
+                if ($findSubscriptionManual) {
+                    $findSubscriptionManual->delete();
+                }
+            } else if ($activeSubscriptionId == 'free_trial') {
+
+                $activeSubscription = getUserActiveSubscriptionPlanBySKU($userId, 'hosting');
+                if (!$activeSubscription) {
+                    $findSubscriptionManual = SubscriptionManual::where('user_id', $userId)->first();
+                    if ($findSubscriptionManual) {
+                        $findSubscriptionManual->delete();
+                    }
+
+                    $findUser->demo_expired = null;
+                    $findUser->demo_expired_at = null;
+                    $findUser->demo_started_at = null;
+                    $findUser->save();
+
+                    UserDemo::activate($findUser->id);
+                }
+
+            } else {
+                $findSubscriptionPlan = SubscriptionPlan::where('id', $activeSubscriptionId)->first();
+                if ($findSubscriptionPlan) {
+                    $findSubscriptionManual = SubscriptionManual::where('user_id', $userId)->first();
+                    if ($findSubscriptionManual) {
+                        $findSubscriptionManual->auto_activate_free_trial_after_date = $autoActivateFreeTrialAfterDate;
+                        $findSubscriptionManual->activate_free_trial_after_date = $activateFreeTrialAfterDate;
+                        $findSubscriptionManual->subscription_plan_id = $activeSubscriptionId;
+                        $findSubscriptionManual->save();
+                    } else {
+                        $newSubscriptionManual = new SubscriptionManual();
+                        $newSubscriptionManual->auto_activate_free_trial_after_date = $autoActivateFreeTrialAfterDate;
+                        $newSubscriptionManual->activate_free_trial_after_date = $activateFreeTrialAfterDate;
+                        $newSubscriptionManual->user_id = $userId;
+                        $newSubscriptionManual->subscription_plan_id = $activeSubscriptionId;
+                        $newSubscriptionManual->save();
+                    }
+                }
+            }
         }
 
         $this->notify('success', 'Subscription updated successfully');
