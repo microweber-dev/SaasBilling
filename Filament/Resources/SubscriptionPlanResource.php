@@ -28,7 +28,7 @@ class SubscriptionPlanResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Basic Information')
+                Forms\Components\Section::make('Plan Details')
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->required()
@@ -45,13 +45,10 @@ class SubscriptionPlanResource extends Resource
                                     ->required()
                                     ->maxLength(255),
                             ]),
-                        Forms\Components\Textarea::make('description')
-                            ->maxLength(65535)
-                            ->columnSpanFull(),
-                    ])->columns(2),
-
-                Forms\Components\Section::make('Pricing')
-                    ->schema([
+                        Forms\Components\TextInput::make('remote_provider')
+                            ->maxLength(255),
+                        Forms\Components\TextInput::make('remote_provider_price_id')
+                            ->maxLength(255),
                         Forms\Components\TextInput::make('display_price')
                             ->required()
                             ->numeric()
@@ -72,24 +69,11 @@ class SubscriptionPlanResource extends Resource
                                 'lifetime' => 'Lifetime',
                             ])
                             ->required(),
-                        Forms\Components\TextInput::make('trial_days')
-                            ->numeric()
-                            ->minValue(0),
-                    ])->columns(2),
-
-                Forms\Components\Section::make('Advanced Settings')
-                    ->schema([
-                        Forms\Components\TextInput::make('remote_provider')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('remote_provider_price_id')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('auto_apply_coupon_code')
-                            ->maxLength(255),
                         Forms\Components\TextInput::make('alternative_annual_plan_id')
                             ->numeric(),
-                        Forms\Components\TextInput::make('position')
-                            ->numeric()
-                            ->default(0),
+                        Forms\Components\Textarea::make('description')
+                            ->maxLength(65535)
+                            ->columnSpanFull(),
                     ])->columns(2),
             ]);
     }
@@ -107,8 +91,23 @@ class SubscriptionPlanResource extends Resource
                 Tables\Columns\TextColumn::make('group.name')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('remote_provider')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('remote_provider_price_id')
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('display_price')
                     ->money('usd')
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('discount_price')
+                    ->money('usd')
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('save_price')
+                    ->money('usd')
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('save_price_badge')
+                    ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('billing_interval')
                     ->badge()
@@ -119,6 +118,8 @@ class SubscriptionPlanResource extends Resource
                         'lifetime' => 'warning',
                         default => 'gray',
                     })
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('alternative_annual_plan_id')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('position')
                     ->sortable(),
