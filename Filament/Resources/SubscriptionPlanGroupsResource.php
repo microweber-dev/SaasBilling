@@ -18,8 +18,6 @@ class SubscriptionPlanGroupsResource extends Resource
 {
     protected static ?string $model = SubscriptionPlanGroup::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
     protected static ?string $navigationGroup = 'SaaS';
 
     protected static ?string $navigationLabel = 'Plan Groups';
