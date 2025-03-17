@@ -39,7 +39,7 @@ class AutoActivateFreeTrial  extends Command
                     $user->demo_started_at = null;
                     $user->save();
 
-                    \MicroweberPackages\Modules\Panel\UserDemo::activate($user->id);
+                    \Modules\SaasPanel\UserDemo::activate($user->id);
 
                     $this->info('Free trial auto activated for user: ' . $user->email);
 

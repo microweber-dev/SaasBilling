@@ -6,7 +6,7 @@ use Carbon\Carbon;
 use LivewireUI\Modal\ModalComponent;
 use Modules\SaasBilling\Models\SubscriptionManual;
 use Modules\SaasBilling\Models\SubscriptionPlan;
-use MicroweberPackages\Modules\Panel\UserDemo;
+use Modules\SaasPanel\UserDemo;
 use MicroweberPackages\User\Models\User;
 
 class UserSubscriptionEditModal extends ModalComponent
