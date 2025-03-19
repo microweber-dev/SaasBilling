@@ -35,11 +35,10 @@ class SaasBillingFilamentAdminPanelProvider extends FilamentAdminPanelProvider
             ]) ->pages([
 //                Settings::class
             ])
-            ->resources([
-                SubscriptionPlanResource::class,
-                SubscriptionPlanGroupsResource::class,
-                BillingUserResource::class
-            ])
+            ->discoverResources(
+                in: __DIR__ . '/../Filament/Resources',
+                for: 'Modules\\SaasBilling\\Filament\\Resources'
+            )
             ->widgets([
 
             ])
