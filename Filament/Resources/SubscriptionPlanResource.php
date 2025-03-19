@@ -18,8 +18,6 @@ class SubscriptionPlanResource extends Resource
 {
     protected static ?string $model = SubscriptionPlan::class;
 
-    protected static ?string $navigationGroup = 'SaaS';
-
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form

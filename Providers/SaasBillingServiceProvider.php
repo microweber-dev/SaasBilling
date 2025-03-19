@@ -2,12 +2,16 @@
 
 namespace Modules\SaasBilling\Providers;
 
+use Filament\Facades\Filament;
+use Filament\Navigation\NavigationGroup;
+use Filament\Navigation\NavigationItem;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Route;
 use MicroweberPackages\LaravelModules\Providers\BaseModuleServiceProvider;
 use MicroweberPackages\Filament\Facades\FilamentRegistry;
 use MicroweberPackages\Microweber\Facades\Microweber;
+use Modules\Newsletter\Providers\NewsletterFilamentAdminPanelProvider;
 use Modules\SaasBilling\Filament\Pages\Settings;
 use Modules\SaasBilling\Filament\Resources\SubscriptionPlanGroupsResource;
 use Modules\SaasBilling\Filament\Resources\SubscriptionPlanResource;
@@ -25,8 +29,19 @@ class SaasBillingServiceProvider extends BaseModuleServiceProvider
      */
     public function boot(): void
     {
-
-
+        Filament::serving(function () {
+//            Filament::registerNavigationGroups([
+//                NavigationGroup::make()
+//                    ->label('SaaS')
+//            ]);
+            Filament::registerNavigationItems([
+                NavigationItem::make('Billing')
+                    ->url('/admin/saas-billing', shouldOpenInNewTab: true)
+                ->icon('heroicon-o-currency-dollar')
+//                    ->group('SaaS')
+//                    ->sort(3),
+            ]);
+        });
     }
 
     /**
@@ -34,17 +49,20 @@ class SaasBillingServiceProvider extends BaseModuleServiceProvider
      */
     public function register(): void
     {
+
         $this->registerTranslations();
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'database/migrations'));
        // $this->loadRoutesFrom(module_path($this->moduleName, 'routes/web.php'));
 
+        $this->app->register(SaasBillingFilamentAdminPanelProvider::class);
+
         // Register filament page for Microweber module settings
-         FilamentRegistry::registerPage(Settings::class);
-         FilamentRegistry::registerResource(SubscriptionPlanResource::class);
-         FilamentRegistry::registerResource(SubscriptionPlanGroupsResource::class);
-         FilamentRegistry::registerResource(BillingUserResource::class);
+//         FilamentRegistry::registerPage(Settings::class);
+//         FilamentRegistry::registerResource(SubscriptionPlanResource::class);
+//         FilamentRegistry::registerResource(SubscriptionPlanGroupsResource::class);
+//         FilamentRegistry::registerResource(BillingUserResource::class);
 
     }
 

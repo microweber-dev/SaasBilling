@@ -19,8 +19,6 @@ class BillingUserResource extends Resource
 {
     protected static ?string $model = BillingUser::class;
 
-    protected static ?string $navigationGroup = 'SaaS';
-
     public static function form(Form $form): Form
     {
         return $form
