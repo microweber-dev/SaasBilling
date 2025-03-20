@@ -15,8 +15,9 @@ class Settings extends Page implements HasForms
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string $view = 'saasbilling::filament.pages.settings';
+    protected static string $view = 'modules.saasbilling::filament.pages.settings';
 
+    protected static ?int $navigationSort = 6;
 
     public ?array $data = [];
 

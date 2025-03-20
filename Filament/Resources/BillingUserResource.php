@@ -19,6 +19,10 @@ class BillingUserResource extends Resource
 {
     protected static ?string $model = BillingUser::class;
 
+    protected static ?string $navigationIcon = 'heroicon-o-user-group';
+
+    protected static ?int $navigationSort = 3;
+
     public static function form(Form $form): Form
     {
         return $form

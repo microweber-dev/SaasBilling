@@ -32,12 +32,14 @@ class SaasBillingFilamentAdminPanelProvider extends FilamentAdminPanelProvider
             ->databaseNotifications(true)
             ->colors([
                 'primary' => Color::Blue,
-            ]) ->pages([
-//                Settings::class
             ])
             ->discoverResources(
                 in: __DIR__ . '/../Filament/Resources',
                 for: 'Modules\\SaasBilling\\Filament\\Resources'
+            )
+            ->discoverPages(
+                in: __DIR__ . '/../Filament/Pages',
+                for: 'Modules\\SaasBilling\\Filament\\Pages'
             )
             ->widgets([
 
