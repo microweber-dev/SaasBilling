@@ -11,6 +11,7 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use MicroweberPackages\Option\Models\Option;
 use Illuminate\Support\Facades\Route;
+use function Clue\StreamFilter\fun;
 
 class Settings extends Page implements HasForms
 {
@@ -32,36 +33,24 @@ class Settings extends Page implements HasForms
     public function form(Form $form): Form
     {
         return $form
-            ->statePath('data') 
+            ->statePath('data')
             ->schema([
                 TextInput::make('cashier_stripe_api_key')
                     ->label('Secret key')
                     ->required()
                     ->placeholder('sk_...')
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('cashier_stripe_api_key', $state);
-                    })
                     ->columnSpan('full'),
 
                 TextInput::make('cashier_stripe_publishable_api_key')
                     ->label('Publishable key')
                     ->required()
                     ->placeholder('pk_...')
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('cashier_stripe_publishable_api_key', $state);
-                    })
                     ->columnSpan('full'),
 
                 TextInput::make('cashier_stripe_webhook_secret')
                     ->label('Webhook secret')
                     ->required()
                     ->placeholder('whsec_...')
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('cashier_stripe_webhook_secret', $state);
-                    })
                     ->columnSpan('full'),
 
                 Placeholder::make('webhook_url')
@@ -74,10 +63,6 @@ class Settings extends Page implements HasForms
                     ->required()
                     ->placeholder('USD')
                     ->default('USD')
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('currency', $state);
-                    })
                     ->columnSpan('full'),
 
                 TextInput::make('currency_locale')
@@ -85,30 +70,18 @@ class Settings extends Page implements HasForms
                     ->required()
                     ->placeholder('en_US')
                     ->default('en_US')
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('currency_locale', $state);
-                    })
                     ->columnSpan('full'),
 
                 TextInput::make('cashier_success_url')
                     ->label('Success URL redirect')
                     ->required()
                     ->url()
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('cashier_success_url', $state);
-                    })
                     ->columnSpan('full'),
 
                 TextInput::make('cashier_cancel_url')
                     ->label('Cancel URL redirect')
                     ->required()
                     ->url()
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(function($state, $set, $get) {
-                        $this->saveField('cashier_cancel_url', $state);
-                    })
                     ->columnSpan('full'),
             ]);
     }
@@ -137,13 +110,5 @@ class Settings extends Page implements HasForms
             ->send();
     }
 
-    protected function saveField(string $key, $value): void
-    {
-        save_option($key, $value, 'payments');
 
-        Notification::make()
-            ->success()
-            ->title('Settings saved successfully.')
-            ->send();
-    }
 }
