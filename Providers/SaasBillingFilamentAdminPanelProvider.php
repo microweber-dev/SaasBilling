@@ -41,9 +41,10 @@ class SaasBillingFilamentAdminPanelProvider extends FilamentAdminPanelProvider
                 in: __DIR__ . '/../Filament/Pages',
                 for: 'Modules\\SaasBilling\\Filament\\Pages'
             )
-            ->widgets([
-
-            ])
+            ->discoverWidgets(
+                in: __DIR__ . '/../Filament/Widgets',
+                for: 'Modules\\SaasBilling\\Filament\\Widgets'
+            )
             ->middleware($this->getPanelMiddlewares())
             ->authGuard('web')
             ->authMiddleware([
